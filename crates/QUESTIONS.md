@@ -60,8 +60,9 @@ without loss; the interface offers Keep, Maybe, Skip and Review only.
 IO-CONTRACT.md names `ingest-tracks`, `state`, `inbox` and `sync`. The
 Supabase project is shared with ctrl.rodeo's other products.
 
-**Default:** `crates-ingest-tracks`, `crates-state`, `crates-sync`, and
-`crates-tokens` for minting. Edison's job uses these paths.
+**Default:** `crates-ingest-tracks`, `crates-state` and `crates-sync`.
+Edison's job uses these paths. Tokens are minted in the app, with no
+endpoint.
 
 ### Q5. Who merges, and who deploys?
 
@@ -71,13 +72,6 @@ deploys Edge Functions after merge. IO-CONTRACT.md says "Ian merges".
 **Default:** Ian merges. Migrations and function deploys to the live
 Supabase project happen after his merge, by him or by a session he asks;
 this Mac has no Supabase CLI or Deno installed today.
-
-### Q6. The look: prototype or Sassy?
-
-The repository asks for the Sassy design system; the brief asks for parity
-with the prototype, which has its own near-monochrome look.
-
-**Default:** parity with the prototype. Crate does not load Sassy.
 
 ### Q7. Continuous integration
 
@@ -91,4 +85,10 @@ pull request once the tests exist.
 
 ## Answered
 
-None yet.
+### Q6. The look: prototype or Sassy?
+
+Ian, 26 Dec 2026: "Use our type setting for the player." and "the same as in
+task App". Read as: the type of `tasks/` in this repository (Sassy tokens:
+`--font-primary`, the `--text-*` scale, weight 400 titles, uppercase labels
+with `--tracking-wide`). The prototype's layout and near-monochrome palette
+stay. Applied in slice 4.

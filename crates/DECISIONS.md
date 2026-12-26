@@ -28,7 +28,7 @@ of a new private repository.
    null for unreviewed. `heard` is in the prototype but not in PRODUCT.md's
    list of controls; see QUESTIONS.md Q3.
 5. The state endpoint is named `crates-state`, not `state`, and the others
-   `crates-ingest-tracks`, `crates-tokens`, `crates-sync`, because the
+   `crates-ingest-tracks`, `crates-sync`, because the
    Supabase project is shared with the rest of ctrl.rodeo and a function
    named `state` or `sync` would not say whose it is. See QUESTIONS.md Q4.
 
@@ -39,3 +39,20 @@ The prototype keys evaluation, cues, signals and Set order by
 import maps prototype keys to feed ids by `artist|title`. Rationale: the
 import must lose nothing, and the 608 prototype tracks have no duplicate
 `artist|title`.
+
+## 2026-12-26: tables in public with a crates_ prefix; tokens minted in the browser (implementation)
+
+1. Tables are `public.crates_*`, not a `crates` schema, so no API setting of
+   the shared Supabase project has to change.
+2. Tracks are written only by `crates_ingest()`, which only the service role
+   may call. The owner's browser reads tracks and writes its own evaluation,
+   cues, signals and Set order under row-level security.
+3. A sync token is `crsync_` plus 32 random characters, made in the owner's
+   browser, shown once, and stored only as its sha256. The owner can rename
+   or revoke it; its scopes (`ingest:write`, `state:read`) cannot be changed
+   after minting. There is no minting endpoint.
+4. A replace-all push takes absent tracks out of the feed (`in_feed = false`)
+   and deletes nothing: the evaluation, cues and signals of a track that
+   later returns are still there.
+5. The database itself refuses a track without provenance, so the rule
+   holds even if a function has a fault.
