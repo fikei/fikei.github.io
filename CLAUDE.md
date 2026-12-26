@@ -49,7 +49,7 @@ Personal curation platform — collect, organize, and build on everything that m
   | Halloween placement | `halloween/js/app.js` top: `const VERSION = 'X.Y.Z'` (also the `?v=` on css/js in `halloween/index.html`) | `[halloween] vX.Y.Z - description` |
   | Halloween guide | `halloween/guide/guide.js` top: `const VERSION = 'X.Y.Z'` (also the `?v=` on css/js in `halloween/guide/index.html`) | `[halloween-guide] vX.Y.Z - description` |
   | Halloween theater | `halloween/js/theater.js` top: `const VERSION = 'X.Y.Z'` (also the `?v=` on css/js in `halloween/theater.html`) | `[halloween-theater] vX.Y.Z - description` |
-  | Crate | `crates/app/shell.js` top: `const VERSION = 'X.Y.Z'` (also the `?v=` on css/js in `crates/index.html`) | `[crates] vX.Y.Z - description` |
+  | Crate | `crates/app/boot.js` top: `const VERSION = 'X.Y.Z'` (also the `?v=` on css/js in `crates/index.html`) | `[crates] vX.Y.Z - description` |
   | Supabase functions | Each function's `index.ts` top: `const VERSION = 'X.Y.Z'` | `[function-name] vX.Y.Z - description` |
 
   New products/functions: add `const VERSION` + `console.log` at entry point.

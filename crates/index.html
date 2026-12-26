@@ -7,10 +7,11 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Crate</title>
-<link rel="stylesheet" href="app/shell.css?v=0.1.0">
+<link rel="stylesheet" href="/design-system/tokens.css">
+<link rel="stylesheet" href="app/app.css?v=0.2.0">
+<link rel="stylesheet" href="app/type.css?v=0.2.0">
 </head>
-<body class="signed-out">
-<div class="wrap">
+<body class="view-inbox signed-out">
 
 <section id="gate" aria-label="Sign in">
   <h1>Crate</h1>
@@ -22,24 +23,230 @@
   <p id="gateNote" role="status"></p>
 </section>
 
-<section id="shell" hidden aria-label="Crate">
-  <div class="toprow">
-    <div class="viewtabs" role="group" aria-label="Inbox or crates">
-      <button id="tabInbox" aria-pressed="true">Inbox<span class="vc" id="inboxCount"></span></button>
-      <button id="tabCrates" aria-pressed="false">Crates<span class="vc" id="cratesCount"></span></button>
+<div id="app" hidden>
+<div id="bgVideo" aria-hidden="true"><div id="bgGhost"><div class="g-artist" id="ghostArtist"></div><div class="g-meta" id="ghostMeta"></div></div><div id="embed" class="idle"></div><div id="bgShade"></div></div>
+<div class="wrap">
+<div id="playerView">
+<div class="toprow">
+  <div class="viewtabs" role="group" aria-label="Inbox or crates">
+    <button id="tabInbox" aria-pressed="true">Inbox<span class="vc" id="inboxCount"></span></button>
+    <button id="tabCrates" aria-pressed="false">Crates<span class="vc" id="cratesCount"></span></button>
+  </div>
+  <div class="headbtns">
+    <span id="buildStamp"></span>
+    <button id="shuffle">Shuffle</button>
+    <button id="connBtn" aria-expanded="false" aria-controls="connections">Connections</button>
+  </div>
+</div>
+<div id="viewActions"></div>
+<nav id="genrePicker" aria-label="Crate or genre"></nav>
+
+<div class="toolbar">
+<div class="toolbar-row">
+  <input type="search" id="q" placeholder="Search" aria-label="Search tracks">
+  <button id="filterBtn" aria-expanded="false" aria-controls="filters">Filter +</button>
+  <div id="count" aria-live="polite"></div>
+</div>
+<div class="orderbar">
+  <span class="seg" id="orderSeg" role="group" aria-label="Order">
+    <span class="ob-label">Order</span>
+    <button data-order="newest" aria-pressed="true">Newest</button>
+    <button data-order="set" aria-pressed="false">Set</button>
+    <button data-order="auto" aria-pressed="false">Auto</button>
+  </span>
+  <span class="lens" role="group" aria-label="Arrange by">
+    <span class="ob-label">Arrange</span>
+    <button data-lens="bpm" aria-pressed="false">BPM</button>
+    <button data-lens="key" aria-pressed="false">Key</button>
+    <button data-lens="genre" aria-pressed="false">Genre</button>
+  </span>
+  <button id="exportBtn" aria-expanded="false" aria-controls="exportPanel">Rekordbox ↓</button>
+</div>
+</div>
+<div id="exportPanel" hidden></div>
+<div id="filters" hidden>
+  <div class="frow"><span>Source</span>
+    <select id="src" aria-label="Filter by source">
+      <option value="">All</option>
+      <option value="youtube">YouTube</option>
+      <option value="spotify">Spotify</option>
+      <option value="soundcloud">SoundCloud</option>
+      <option value="bandcamp">Bandcamp</option>
+      <option value="beatport">Beatport</option>
+      <option value="traxsource">Traxsource</option>
+      <option value="hypeddit">Hypeddit</option>
+      <option value="audius">Audius</option>
+      <option value="leak">Leak site</option>
+      <option value="not_found">No link found</option>
+    </select></div>
+  <div class="frow"><span>Found via</span>
+    <select id="disc" aria-label="Filter by discovery source">
+      <option value="">All</option>
+      <option value="instagram">Instagram save</option>
+      <option value="youtube">YouTube</option>
+      <option value="spotify_playlist">Spotify playlist</option>
+    </select></div>
+  <div class="frow"><span>Evaluation</span>
+    <select id="evalFilter" aria-label="Filter by evaluation state">
+      <option value="">Default</option>
+      <option value="accepted">Accepted</option>
+      <option value="keep">Keep</option>
+      <option value="maybe">Maybe</option>
+      <option value="review">Review</option>
+      <option value="unreviewed">Unreviewed</option>
+      <option value="skip">Skipped</option>
+      <option value="all">All</option>
+    </select></div>
+  <div class="frow"><span>Ownership</span>
+    <select id="dl" aria-label="Filter by download status">
+      <option value="">All</option>
+      <option value="downloaded">Downloaded ✓</option>
+      <option value="free">Free download</option>
+      <option value="purchasable">Purchasable</option>
+      <option value="none">None</option>
+    </select></div>
+  <div class="frow"><span>Key</span>
+    <select id="keyFilter" aria-label="Filter by Camelot key"><option value="">All</option></select></div>
+  <div class="frow"><span>Arrange</span>
+    <select id="sort" aria-label="Arrange tracks">
+      <option value="">Default</option>
+      <option value="bpm-asc">BPM ↑</option>
+      <option value="bpm-desc">BPM ↓</option>
+      <option value="key">Key (Camelot)</option>
+      <option value="genre">Genre / crate</option>
+      <option value="artist">Artist A–Z</option>
+      <option value="title">Title A–Z</option>
+      <option value="release">Release date ↓</option>
+    </select></div>
+  <div class="frow"><span>Set order</span>
+    <button id="resetOrder">Reset Set order</button></div>
+  <div class="frow"><span>Quarantine</span>
+    <button id="quar" aria-pressed="false">Off</button></div>
+  <div class="frow"><span>Auto-next</span>
+    <button id="auto" aria-pressed="true">On</button></div>
+</div>
+
+<main>
+  <div class="colhead" aria-hidden="false">
+    <span></span><span>Track</span>
+    <button id="chBpm" aria-pressed="false">BPM</button>
+    <button id="chKey" aria-pressed="false">Key</button>
+    <span></span>
+  </div>
+  <div id="list" role="list"></div>
+</main>
+</div>
+
+<section id="connections" hidden aria-label="Connections">
+  <div class="connHead">
+    <button id="connBack" class="backlink">← Back</button>
+    <button id="signout" class="backlink">Sign out</button>
+  </div>
+  <div class="connList">
+    <article class="connRow">
+      <div class="connTop"><h3>Muse</h3><span class="connStatus" id="connMuseStatus">Not connected</span></div>
+      <div class="connMeta" id="connMuseMeta"></div>
+      <div id="tokenList"></div>
+      <button class="connAction" id="tokenNew">New sync token</button>
+      <div id="tokenOnce" hidden>
+        <p class="connNote">Give this to your agent through its secure entry. It is shown once.</p>
+        <code id="tokenRaw"></code>
+        <button class="connAction" id="tokenCopy">Copy</button>
+        <button class="connAction" id="tokenDone">Done</button>
+      </div>
+      <p class="connNote" id="tokenNote" hidden></p>
+    </article>
+    <article class="connRow">
+      <div class="connTop"><h3>Instagram</h3><span class="connStatus">Connected</span></div>
+      <div class="connMeta" id="connIgMeta"></div>
+      <button class="connAction" data-ask="instagram" aria-expanded="false">Rescan</button>
+      <p class="connNote" hidden></p>
+    </article>
+    <article class="connRow">
+      <div class="connTop"><h3>Spotify</h3><span class="connStatus">Connected</span></div>
+      <div class="connMeta" id="connSpMeta"></div>
+      <button class="connAction" data-ask="spotify" aria-expanded="false">Refresh</button>
+      <p class="connNote" hidden></p>
+    </article>
+    <article class="connRow">
+      <div class="connTop"><h3>YouTube</h3><span class="connStatus">Not connected</span></div>
+      <div class="connMeta" id="connYtMeta"></div>
+      <button class="connAction" data-ask="youtube" aria-expanded="false">Connect</button>
+      <p class="connNote" hidden></p>
+    </article>
+    <article class="connRow">
+      <div class="connTop"><h3>SoundCloud</h3><span class="connStatus">Not connected</span></div>
+      <div class="connMeta" id="connScMeta"></div>
+      <button class="connAction" data-ask="soundcloud" aria-expanded="false">Connect</button>
+      <p class="connNote" hidden></p>
+    </article>
+    <article class="connRow">
+      <div class="connTop"><h3>Bandcamp</h3><span class="connStatus">Not connected</span></div>
+      <button class="connAction" data-ask="bandcamp" aria-expanded="false">Connect</button>
+      <p class="connNote" hidden></p>
+    </article>
+    <article class="connRow">
+      <div class="connTop"><h3>Beatport</h3><span class="connStatus">Not connected</span></div>
+      <button class="connAction" data-ask="beatport" aria-expanded="false">Connect</button>
+      <p class="connNote" hidden></p>
+    </article>
+  </div>
+</section>
+</div>
+
+<div id="detail" hidden>
+  <div id="detailBackdrop"></div>
+  <section id="detailPanel" role="dialog" aria-modal="true" aria-label="Track detail">
+    <button id="detailClose" aria-label="Close track detail">×</button>
+    <div id="detailBody"></div>
+  </section>
+</div>
+<div id="rowMenu" hidden>
+  <div id="rowMenuBackdrop"></div>
+  <section id="rowMenuPanel" role="menu" aria-label="Track options">
+    <div id="rowMenuTitle"></div>
+    <div id="rowMenuBody"></div>
+  </section>
+</div>
+<div id="note" role="status"><div id="noteInner"></div></div>
+
+<div id="bar" aria-label="Player">
+  <div id="barInner">
+    <div id="barMain">
+    <div class="transport">
+      <button id="prev" aria-label="Previous track">←</button>
+      <button id="playPause" aria-label="Play">▶</button>
+      <button id="next" aria-label="Next track">→</button>
     </div>
-    <div class="headbtns">
-      <button id="signout">Sign out</button>
+    <div id="barNow">
+      <div id="barTitle"></div>
+      <div id="barArtist"></div>
+    </div>
+    <div class="progress">
+      <span class="time" id="tCur">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek" disabled>
+      <span class="time" id="tDur">0:00</span>
+    </div>
+    <div class="barRight">
+      <input type="range" id="vol" min="0" max="100" value="100" aria-label="Volume">
+      <span id="dbgState" aria-hidden="true">st:–</span>
+      <button id="srcToggle" style="display:none"></button>
+      <button id="vidToggle" data-level="0.22" aria-label="Background video opacity 22 percent. Tap to change">&#9684;</button>
+    </div>
     </div>
   </div>
-  <main>
-    <p id="empty" role="status"></p>
-    <div id="list" role="list"></div>
-  </main>
-</section>
-
+  <div id="cueRow" hidden>
+    <span class="cue-label">Cue <b id="cueTime">0:00</b></span>
+    <button data-cue="intro">Intro</button>
+    <button data-cue="drop">Drop</button>
+    <button data-cue="break">Break</button>
+    <button data-cue="outro">Outro</button>
+    <span class="cue-count" id="cueCount"></span>
+  </div>
 </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script type="module" src="app/shell.js?v=0.1.0"></script>
+<script type="module" src="app/boot.js?v=0.2.0"></script>
 </body>
 </html>
