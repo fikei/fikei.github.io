@@ -56,3 +56,20 @@ import must lose nothing, and the 608 prototype tracks have no duplicate
    later returns are still there.
 5. The database itself refuses a track without provenance, so the rule
    holds even if a function has a fault.
+
+## 2026-12-26: ingest rules (implementation)
+
+1. A push is idempotent against the owner's latest push only. Feed A, then
+   feed B, then feed A again applies A again; a plain retry of the latest
+   push returns the first answer with `replayed: true`.
+2. A wrong envelope (`400`) stores nothing. A bad track is rejected alone,
+   with its id and reason, and the rest are stored.
+3. A replace-all in which every track is rejected is refused (`422`), so a
+   broken push cannot empty the feed.
+4. The functions accept a sync token or the owner's session. A sync token
+   can delete what was synced and revoke the tokens; only the owner's
+   session can erase evaluation, cues, signals and Set order.
+5. Function logic lives in plain JavaScript under
+   `supabase/functions/_shared/crates/` so it is tested with Node; the
+   validator and feed schema there are copies kept in step by
+   `crates/tools/sync-shared.mjs` and a test.
