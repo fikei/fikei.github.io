@@ -1,0 +1,75 @@
+{
+  "schema": "crates-feed/v1",
+  "generated_at": "2026-12-26T09:00:00Z",
+  "mode": "replace-all",
+  "tracks": [
+    {
+      "id": "Example Artist|Night Bus (Dub)",
+      "artist": "Example Artist",
+      "title": "Night Bus (Dub)",
+      "version": "Dub",
+      "genre": "Electronic & DJ",
+      "crate": "UKG & Breaks",
+      "bpm": 134,
+      "key_camelot": "8A",
+      "release_date": "2025-03-28",
+      "added_at": "2026-12-25",
+      "provenance": {
+        "discovered": [
+          { "kind": "instagram_reel", "url": "https://www.instagram.com/reel/EXAMPLE1/", "profile": "@example_selector" }
+        ],
+        "context": "Named in the on-screen text of a genre explainer."
+      },
+      "sources": [
+        { "platform": "youtube", "url": "https://www.youtube.com/watch?v=EXAMPLE0001", "id": "EXAMPLE0001", "playable": "full", "buy": false, "download": false },
+        { "platform": "spotify", "url": "https://open.spotify.com/track/EXAMPLE1", "id": "EXAMPLE1", "playable": "preview", "buy": false, "download": false },
+        { "platform": "bandcamp", "url": "https://example.bandcamp.com/track/night-bus-dub", "id": null, "playable": null, "buy": true, "download": false, "quality": "FLAC" }
+      ],
+      "best_playable": { "platform": "youtube", "url": "https://www.youtube.com/watch?v=EXAMPLE0001", "id": "EXAMPLE0001", "playable": "full" },
+      "best_download": { "url": "https://example.bandcamp.com/track/night-bus-dub", "kind": "buy", "platform": "bandcamp", "quality": "FLAC", "label": "Buy on Bandcamp", "price": null },
+      "ownership": { "status": "purchasable" }
+    },
+    {
+      "id": "Second Example|Low Tide",
+      "artist": "Second Example",
+      "title": "Low Tide",
+      "version": null,
+      "genre": "Ambient & Experimental",
+      "crate": null,
+      "bpm": null,
+      "key_camelot": null,
+      "release_date": "1994",
+      "added_at": "2026-12-24",
+      "provenance": {
+        "discovered": [
+          { "kind": "spotify_playlist", "url": "https://open.spotify.com/playlist/EXAMPLE2", "playlist": "Deeper", "position": 37 },
+          { "kind": "sender", "sender": "A friend", "note": "Sent in a message." }
+        ],
+        "context": null
+      },
+      "sources": [
+        { "platform": "audius", "url": "https://audius.co/example/low-tide", "id": null, "playable": "full", "buy": false, "download": true, "free": true }
+      ],
+      "best_playable": { "platform": "audius", "url": "https://audius.co/example/low-tide", "playable": "full" },
+      "best_download": { "url": "https://audius.co/example/low-tide", "kind": "free", "platform": "audius" },
+      "ownership": { "status": "owned", "file": "Second Example - Low Tide.flac", "quality": "FLAC" }
+    },
+    {
+      "id": "Held Example|Unclear Version",
+      "artist": "Held Example",
+      "title": "Unclear Version",
+      "genre": "Pop",
+      "crate": null,
+      "quarantined": true,
+      "provenance": {
+        "discovered": [
+          { "kind": "youtube_video", "url": "https://www.youtube.com/watch?v=EXAMPLE0002", "channel": "Example Channel", "note": "Seed artist's label channel." }
+        ]
+      },
+      "sources": [],
+      "best_playable": null,
+      "best_download": null,
+      "ownership": { "status": "missing" }
+    }
+  ]
+}

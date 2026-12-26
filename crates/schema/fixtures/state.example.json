@@ -1,0 +1,39 @@
+{
+  "schema": "crates-state/v1",
+  "generated_at": "2026-12-26T09:30:00Z",
+  "since": null,
+  "evaluation": [
+    { "track_id": "Example Artist|Night Bus (Dub)", "state": "keep", "at": "2026-12-26T09:10:00Z" },
+    { "track_id": "Second Example|Low Tide", "state": "review", "at": "2026-12-26T09:12:00Z" }
+  ],
+  "cues": [
+    { "track_id": "Example Artist|Night Bus (Dub)", "sec": 62.4, "label": "Drop", "at": "2026-12-26T09:11:00Z", "source_platform": "youtube", "source_id": "EXAMPLE0001", "confidence": null, "deleted_at": null }
+  ],
+  "signals": [
+    {
+      "track_id": "Example Artist|Night Bus (Dub)",
+      "plays": 2,
+      "completions": 1,
+      "replays": 1,
+      "cue_marks": 1,
+      "early_skips": [],
+      "seek_skips": [],
+      "dismissed_at": null,
+      "at": "2026-12-26T09:20:00Z"
+    },
+    {
+      "track_id": "Second Example|Low Tide",
+      "plays": 1,
+      "completions": 0,
+      "replays": 0,
+      "cue_marks": 0,
+      "early_skips": [{ "sec": 11.2, "pct": 0.05, "ctx": "next", "view": "inbox", "at": "2026-12-26T09:12:00Z" }],
+      "seek_skips": [],
+      "dismissed_at": null,
+      "at": "2026-12-26T09:12:00Z"
+    }
+  ],
+  "sets": [
+    { "view": "c:UKG & Breaks", "track_ids": ["Example Artist|Night Bus (Dub)"], "at": "2026-12-26T09:25:00Z" }
+  ]
+}

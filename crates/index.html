@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Crate</title>
+<link rel="stylesheet" href="app/shell.css?v=0.1.0">
+</head>
+<body class="signed-out">
+<div class="wrap">
+
+<section id="gate" aria-label="Sign in">
+  <h1>Crate</h1>
+  <form id="signin" novalidate>
+    <label for="email">Email</label>
+    <input type="email" id="email" autocomplete="email" inputmode="email" required>
+    <button type="submit" id="send">Send sign-in link</button>
+  </form>
+  <p id="gateNote" role="status"></p>
+</section>
+
+<section id="shell" hidden aria-label="Crate">
+  <div class="toprow">
+    <div class="viewtabs" role="group" aria-label="Inbox or crates">
+      <button id="tabInbox" aria-pressed="true">Inbox<span class="vc" id="inboxCount"></span></button>
+      <button id="tabCrates" aria-pressed="false">Crates<span class="vc" id="cratesCount"></span></button>
+    </div>
+    <div class="headbtns">
+      <button id="signout">Sign out</button>
+    </div>
+  </div>
+  <main>
+    <p id="empty" role="status"></p>
+    <div id="list" role="list"></div>
+  </main>
+</section>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script type="module" src="app/shell.js?v=0.1.0"></script>
+</body>
+</html>
