@@ -93,6 +93,18 @@ prefix ("Reel Dig — <crate>") and the library folder
 prototype and files may already sit in those folders. Say the word to
 rename them to "Crate".
 
+### Q9. Getting the prototype's state off the phone
+
+Evaluations, cues and Set order made in the prototype live in that page's
+storage on the device, under the Muse page's address. Crate cannot read
+another site's storage. Import accepts that state as a JSON file, but the
+prototype has no button that writes one.
+
+**Default:** Edison adds an "Export state" button to the prototype that
+downloads its four storage keys as one JSON object; Ian taps it once and
+imports the file in Connections. If the prototype's state is not worth
+keeping, say so and nothing is needed.
+
 ## Answered
 
 ### Q6. The look: prototype or Sassy?

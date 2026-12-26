@@ -71,4 +71,4 @@ body.signed-out{padding-bottom:0}
 #tokenRaw{display:block;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all;
   font-family:var(--font-primary);font-size:var(--text-sm);color:var(--text);
   border:1px solid var(--line);padding:10px;margin-top:6px}
-#tokenOnce .connAction{margin-right:18px}
+#tokenOnce .connAction,#stateExport{margin-right:18px}

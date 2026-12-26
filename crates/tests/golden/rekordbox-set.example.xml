@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DJ_PLAYLISTS Version="1.0.0">
+  <PRODUCT Name="Reel Dig" Version="1.0" Company="Reel Dig"/>
+  <COLLECTION Entries="2">
+    <TRACK TrackID="1" Name="Low Tide" Artist="Second Example" Album="Ambient &amp; Experimental" Genre="Ambient &amp; Experimental" Kind="FLAC File" Year="1994" DateAdded="2026-12-24" Comments="Maybe · Owned ✓ · Free download — Audius: https://audius.co/example/low-tide · Spotify playlist Deeper #37 https://open.spotify.com/playlist/EXAMPLE2" Location="file://localhost/Reel%20Dig/Ambient%20%26%20Experimental/Second%20Example%20-%20Low%20Tide.flac">
+    </TRACK>
+    <TRACK TrackID="2" Name="Night Bus (Dub)" Artist="Example Artist" Album="UKG &amp; Breaks" Genre="UKG &amp; Breaks" Kind="MP3 File" AverageBpm="134.00" Tonality="8A" Year="2025" DateAdded="2026-12-25" Comments="Keep · Purchasable · Buy · FLAC — Bandcamp: https://example.bandcamp.com/track/night-bus-dub · Found via @example_selector https://www.instagram.com/reel/EXAMPLE1/ · Cues: 0:03 intro, 1:02 drop" Location="file://localhost/Reel%20Dig/UKG%20%26%20Breaks/Example%20Artist%20-%20Night%20Bus%20(Dub).mp3">
+      <TEMPO Inizio="0.000" Bpm="134.00" Metro="4/4" Battito="1"/>
+      <POSITION_MARK Name="intro" Type="0" Start="3.000" Num="0" Red="40" Green="226" Blue="20"/>
+      <POSITION_MARK Name="drop" Type="0" Start="62.400" Num="1" Red="230" Green="40" Blue="40"/>
+    </TRACK>
+  </COLLECTION>
+  <PLAYLISTS>
+    <NODE Type="0" Name="ROOT" Count="1">
+      <NODE Type="1" Name="Reel Dig — Crates · All tracks · set" KeyType="0" Entries="2">
+        <TRACK Key="1"/>
+        <TRACK Key="2"/>
+      </NODE>
+    </NODE>
+  </PLAYLISTS>
+</DJ_PLAYLISTS>

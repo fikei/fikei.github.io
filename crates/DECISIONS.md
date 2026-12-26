@@ -102,3 +102,17 @@ Ian: "Use our type setting for the player." and "the same as in task App".
 `app/type.css` applies the type of `tasks/` (Sassy tokens) over the
 prototype's layout and palette. One departure: the artist line is 12px, not
 the task app's 10px meta size. Answers QUESTIONS.md Q6.
+
+## 2026-12-26: state export and import (implementation)
+
+1. The exported file is a `crates-state/v1`, the shape the state API
+   returns. One format serves backup, a move between devices and the agent.
+2. Import lays the file over what is there: for a track in both, the file
+   wins; everything else stays. Nothing is deleted by an import.
+3. Import also reads the prototype's saved state (its four storage keys)
+   and maps `artist|title` onto the feed's ids. State for a track that is
+   not in the feed is kept under the id it came with and reported.
+4. The Rekordbox, M3U8 and CSV exports are the prototype's functions,
+   unchanged, held to its output by `tests/golden/`. Those files were
+   written by the prototype's own script on the example feed; regenerate
+   them only from the prototype, never from the app.

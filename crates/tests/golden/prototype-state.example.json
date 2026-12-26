@@ -1,0 +1,43 @@
+{
+  "reel-dig-eval-v1": {
+    "Example Artist|Night Bus (Dub)": {
+      "s": "keep",
+      "at": "2026-12-26T09:10:00.000Z"
+    },
+    "Second Example|Low Tide": {
+      "s": "maybe",
+      "at": "2026-12-26T09:12:00.000Z"
+    }
+  },
+  "reel-dig-cues-v1": {
+    "Example Artist|Night Bus (Dub)": [
+      {
+        "sec": 62.4,
+        "label": "drop",
+        "at": "2026-12-26T09:11:00.000Z"
+      },
+      {
+        "sec": 3,
+        "label": "intro",
+        "at": "2026-12-26T09:11:30.000Z"
+      }
+    ]
+  },
+  "reel-dig-signals-v1": {
+    "Example Artist|Night Bus (Dub)": {
+      "plays": 2,
+      "completions": 1,
+      "replays": 1,
+      "cueMarks": 2,
+      "earlySkips": [],
+      "seekSkips": [],
+      "dismissedAt": 0
+    }
+  },
+  "reel-dig-my-order-v1": {
+    "all": [
+      "Second Example|Low Tide",
+      "Example Artist|Night Bus (Dub)"
+    ]
+  }
+}
