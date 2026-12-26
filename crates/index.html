@@ -8,8 +8,8 @@
 <link rel="icon" href="data:,">
 <title>Crate</title>
 <link rel="stylesheet" href="/design-system/tokens.css">
-<link rel="stylesheet" href="app/app.css?v=0.2.0">
-<link rel="stylesheet" href="app/type.css?v=0.2.0">
+<link rel="stylesheet" href="app/app.css?v=0.3.0">
+<link rel="stylesheet" href="app/type.css?v=0.3.0">
 </head>
 <body class="view-inbox signed-out">
 
@@ -157,6 +157,13 @@
       <p class="connNote" id="tokenNote" hidden></p>
     </article>
     <article class="connRow">
+      <div class="connTop"><h3>Your state</h3><span class="connStatus">Evaluation, cues, signals, Set order</span></div>
+      <button class="connAction" id="stateExport">Export ↓</button>
+      <button class="connAction" id="stateImport">Import</button>
+      <input type="file" id="stateFile" accept="application/json,.json" hidden>
+      <p class="connNote" id="stateNote" hidden></p>
+    </article>
+    <article class="connRow">
       <div class="connTop"><h3>Instagram</h3><span class="connStatus">Connected</span></div>
       <div class="connMeta" id="connIgMeta"></div>
       <button class="connAction" data-ask="instagram" aria-expanded="false">Rescan</button>
@@ -247,6 +254,6 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script type="module" src="app/boot.js?v=0.2.0"></script>
+<script type="module" src="app/boot.js?v=0.3.0"></script>
 </body>
 </html>

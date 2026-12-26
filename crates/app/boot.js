@@ -4,9 +4,10 @@ import { db } from './config.js';
 import { fromRow } from './adapt.js';
 import { createStore } from './store.js';
 import { setupTokens } from './tokens.js';
+import { setupStateIo } from './state-ui.js';
 
-const VERSION = '0.2.0';
-console.log(`[crates] v${VERSION} - Inbox and Crates on Supabase, synced state`);
+const VERSION = '0.3.0';
+console.log(`[crates] v${VERSION} - state export and import`);
 
 const $ = (id) => document.getElementById(id);
 const PAGE = 1000; // Supabase returns at most this many rows a request.
@@ -133,6 +134,7 @@ async function start(session) {
   setStatus('connScMeta', withSource('soundcloud'));
 
   setupTokens({ userId, trackCount: n, updated: window.D.updated });
+  setupStateIo({ store, tracks: window.D.tracks });
 
   $('signout').onclick = async () => {
     await store.flush();
