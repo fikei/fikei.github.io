@@ -73,3 +73,32 @@ import must lose nothing, and the 608 prototype tracks have no duplicate
    `supabase/functions/_shared/crates/` so it is tested with Node; the
    validator and feed schema there are copies kept in step by
    `crates/tools/sync-shared.mjs` and a test.
+
+## 2026-12-26: the screens are the prototype's code, behind two seams (implementation)
+
+Parity is kept by running the prototype's own script and styles, not by
+rewriting them. `app/app.js` differs from the prototype in six places, all
+listed in its header: data comes from `window.D`, state goes through
+`window.CrateStore`, the feed id is the track identity, a cue records the
+source it was marked on, the `h` (Heard) key is removed, and Connections no
+longer names an agent. Everything hosted (sign-in, loading, saving, tokens)
+is in separate modules around it.
+
+1. State is saved as it changes: each write is compared with the last and
+   only the changed rows are sent. A failed send is retried; unsent changes
+   are kept on the device and sent first on the next load.
+2. An undone evaluation is a row with a null state, a removed cue is a row
+   with `deleted_at`, and a reset Set order is an empty list, so the state
+   API can report each to the agent.
+3. A key the prototype wrote as a note ("F Maj", "B Min", "C# (3B)") is
+   converted to Camelot when a prototype library is brought across; the
+   original text is kept in `key`. A key that cannot be read becomes null.
+4. Spotify sources are `preview` in the feed, whatever the prototype's data
+   said, per PRODUCT.md (Play & own).
+
+## 2026-12-26: type is the task app's (Ian)
+
+Ian: "Use our type setting for the player." and "the same as in task App".
+`app/type.css` applies the type of `tasks/` (Sassy tokens) over the
+prototype's layout and palette. One departure: the artist line is 12px, not
+the task app's 10px meta size. Answers QUESTIONS.md Q6.

@@ -83,6 +83,16 @@ under the repository's guardrails.
 output is pasted in each pull request. A workflow is proposed in its own
 pull request once the tests exist.
 
+### Q8. Names inside the Rekordbox export
+
+The prototype's export writes "Reel Dig" as the product name, the playlist
+prefix ("Reel Dig — <crate>") and the library folder
+("Reel Dig/<crate>/Artist - Title.ext").
+
+**Default:** unchanged, because Brief 001 asks that the export match the
+prototype and files may already sit in those folders. Say the word to
+rename them to "Crate".
+
 ## Answered
 
 ### Q6. The look: prototype or Sassy?

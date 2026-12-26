@@ -3,7 +3,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { feedSchemaModule } from '../tools/sync-shared.mjs';
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
@@ -18,7 +18,10 @@ test('the functions use the same feed schema as crates/schema/feed-v1.json', () 
 });
 
 test('no service-role key appears anywhere under crates/', () => {
-  for (const f of ['../app/config.js', '../app/shell.js', '../index.html']) {
+  const dir = new URL('../app/', import.meta.url);
+  const files = readdirSync(dir).map((n) => '../app/' + n).concat('../index.html');
+  assert.ok(files.length > 5);
+  for (const f of files) {
     const text = read(f);
     assert.doesNotMatch(text, /service_role|SERVICE_ROLE|sb_secret_/, f);
     for (const jwt of text.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+/g) || []) {

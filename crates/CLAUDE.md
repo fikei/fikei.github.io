@@ -20,6 +20,12 @@ Rules that hold for every change:
    guess.
 3. Branches are `claude/brief-NNN-<slice>-<5 chars>`; each pull request names
    its brief and the acceptance tests it covers. Ian merges.
-4. Bump `VERSION` in `crates/app/shell.js` (and the `?v=` in `crates/index.html`) and in each crates Edge Function
+4. Bump `VERSION` in `crates/app/boot.js` (and the `?v=` in `crates/index.html`) and in each crates Edge Function
    when its code changes.
-5. Run `node --test "crates/tests/*.test.mjs"` before every push.
+5. Run `node --test "crates/tests/*.test.mjs"` before every push. The
+   database and page tests need two packages that are not dependencies of
+   this repository; without them those tests are skipped and say so:
+   `npm install --no-save --prefix crates/tests jsdom @electric-sql/pglite`
+6. `crates/app/app.js` is the prototype's script with six named changes
+   (its header lists them). Keep product rules out of it; change behaviour
+   through PRODUCT.md first.

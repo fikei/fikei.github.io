@@ -9,8 +9,8 @@ Claude writes this file; it changes in every pull request. Reported against
 |---|---|---|
 | 1. `crates/` static shell, documents, schemas | In review | [#1496](https://github.com/fikei/fikei.github.io/pull/1496) |
 | 2. Supabase tables and row-level security | In review | [#1497](https://github.com/fikei/fikei.github.io/pull/1497) |
-| 3. Ingest and state Edge Functions, sync token | In review | this one (stacked on #1497) |
-| 4. Inbox and Crates at parity with the prototype | Not started | |
+| 3. Ingest and state Edge Functions, sync token | In review | [#1498](https://github.com/fikei/fikei.github.io/pull/1498) |
+| 4. Inbox and Crates at parity with the prototype | In review | this one (stacked on #1498) |
 | 5. Rekordbox export, state export and import | Not started | |
 
 ## Built
@@ -33,13 +33,27 @@ Claude writes this file; it changes in every pull request. Reported against
    Their logic is in `supabase/functions/_shared/crates/handlers.js`; each
    `index.ts` is a thin wrapper. [CONNECT.md](CONNECT.md) tells an agent
    how to call them.
+7. The app: `app/app.js` and `app/app.css` are the prototype's script and
+   styles (build b2220) with six named changes; `app/boot.js` signs in and
+   loads tracks and state; `app/store.js` saves evaluation, cues, signals
+   and Set order as they change and keeps unsent changes on the device;
+   `app/adapt.js` maps the feed to the screens; `app/tokens.js` mints and
+   revokes sync tokens in Connections; `app/type.css` is the task app's
+   type.
 
 ## Verified
 
-1. `node --test "crates/tests/*.test.mjs"`: 43 of 43 pass. 28 of them run
-   the migration in PGlite (Postgres in WebAssembly) with stand-ins for
-   Supabase's roles and `auth.uid()`; 14 of those drive the function
-   handlers end to end over it.
+1. `node --test "crates/tests/*.test.mjs"`: 70 of 70 pass.
+   1. 28 run the migration in PGlite (Postgres in WebAssembly); 14 of
+      those drive the function handlers end to end over it.
+   2. 11 load the real page and script in jsdom on the example feed: Inbox
+      to Keep to Crates, Review and Undo, Remove, hot cues, track detail,
+      state loaded from the server, an empty library.
+   3. 16 cover the synced store and the feed adapter.
+2. The prototype's own 608 tracks, run through the adapter, the validator
+   and the page on this Mac (not committed): all 608 accepted after 18 keys
+   written as notes ("F Maj") were converted to Camelot; the page listed
+   564 in the Inbox with no script error.
 
 ## Not verified
 
@@ -48,9 +62,13 @@ Claude writes this file; it changes in every pull request. Reported against
 2. The Edge Functions in Deno. This Mac has neither Deno nor the Supabase
    CLI, so the three `index.ts` wrappers and `db.ts` (about 100 lines, no
    logic) have never run. They are not deployed.
-3. The sign-in page in a browser. The local preview server could not be
-   started in the session that wrote it.
-4. Anything on an iPhone.
+3. Anything in a real browser: sign-in, layout, the task app's type on the
+   screens, and above all playback. jsdom plays nothing and lays nothing
+   out. The local preview server could not be started in the session that
+   wrote this.
+4. Anything on an iPhone. PLAYBACK-NOTES.md says YouTube did not play on
+   the device through b2220; this port changes nothing in playback, so
+   expect the same until that is solved.
 
 ## Blocked
 
@@ -60,9 +78,9 @@ Nothing.
 
 | Test | State |
 |---|---|
-| Hosted app shows the Inbox to Keep to Crates flow on the feed's tracks | Not built |
+| Hosted app shows the Inbox to Keep to Crates flow on the feed's tracks | Built; tested in jsdom, not in a browser, not hosted until merged |
 | Edison pushes the feed by token and the counts match | Built and tested locally; not deployed |
-| Evaluation, cues and signals written in the app are readable by the API | API built and tested locally; the app does not write them yet (slice 4) |
+| Evaluation, cues and signals written in the app are readable by the API | Built on both sides and tested locally; not deployed |
 | Rekordbox XML export matches the prototype | Not built |
 | State export and import round-trips | Not built |
 | No service-role key outside Edge Functions | Holds, and a test checks `crates/` for one |
@@ -70,5 +88,5 @@ Nothing.
 
 ## Next
 
-Slice 4: Inbox and Crates at parity with the prototype, in the task app's
-type, reading tracks and writing evaluation, cues, signals and Set order.
+Slice 5: tests for the Rekordbox export the prototype already carries, and
+state export and import (including the prototype's state on a device).
