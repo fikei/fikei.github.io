@@ -234,7 +234,7 @@ CREATE TABLE IF NOT EXISTS crates_ingests (
   feed_hash       TEXT NOT NULL,
   mode            TEXT NOT NULL CHECK (mode IN ('replace-all', 'upsert')),
   response        JSONB NOT NULL,
-  created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT clock_timestamp(),
   UNIQUE (user_id, idempotency_key)
 );
 
@@ -285,9 +285,18 @@ BEGIN
   -- Serialize pushes per owner so two retries cannot interleave.
   PERFORM pg_advisory_xact_lock(hashtextextended('crates_ingest:' || p_user_id::text, 0));
 
+  -- A retry is a repeat of the owner's LATEST push. The same key seen again
+  -- after a different push is a real change (feed A, feed B, feed A again)
+  -- and is applied.
   SELECT response INTO v_prior
-    FROM crates_ingests
-   WHERE user_id = p_user_id AND idempotency_key = p_idempotency_key;
+    FROM (
+      SELECT idempotency_key, response
+        FROM crates_ingests
+       WHERE user_id = p_user_id
+       ORDER BY created_at DESC, id DESC
+       LIMIT 1
+    ) latest
+   WHERE latest.idempotency_key = p_idempotency_key;
   IF FOUND THEN
     RETURN v_prior || jsonb_build_object('replayed', TRUE);
   END IF;
@@ -348,7 +357,13 @@ BEGIN
   );
 
   INSERT INTO crates_ingests (user_id, token_id, idempotency_key, feed_hash, mode, response)
-  VALUES (p_user_id, p_token_id, p_idempotency_key, p_feed_hash, p_mode, v_response);
+  VALUES (p_user_id, p_token_id, p_idempotency_key, p_feed_hash, p_mode, v_response)
+  ON CONFLICT (user_id, idempotency_key) DO UPDATE
+    SET token_id = EXCLUDED.token_id,
+        feed_hash = EXCLUDED.feed_hash,
+        mode = EXCLUDED.mode,
+        response = EXCLUDED.response,
+        created_at = clock_timestamp();
 
   RETURN v_response;
 END;

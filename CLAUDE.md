@@ -91,7 +91,7 @@ Personal curation platform — collect, organize, and build on everything that m
 | Halloween placement | `halloween/` | `halloween/js/app.js` | Place Call-for-Collaborators proposals into rooms of the house — static, localStorage + share links |
 | Halloween guide | `halloween/guide/` | `halloween/guide/guide.js` | Guest guide — map + list of every room and its art, colour-coded by medium; Discord sign-in + Agape server required (`halloween-guide-member` fn); live mode shows what's on now |
 | Halloween theater | `halloween/theater.html` | `halloween/js/theater.js` | Theater run of show — schedule acts (arrive / pre-party setup, changeover, show) and track their needs — shared via Supabase Boards `halloween_theater` (public read, Agape Discord members edit) |
-| Crate | `crates/` | `crates/CLAUDE.md` | Crating app: collect, evaluate, file, own, hand to Rekordbox. Public code and documents only; all data in Supabase behind Auth and RLS |
+| Crate | `crates/` | `crates/CLAUDE.md` | Crating app: collect, evaluate, file, own, hand to Rekordbox. Public code and documents only; all data in Supabase behind Auth and RLS. Functions `crates-ingest-tracks`, `crates-state`, `crates-sync` (logic in `supabase/functions/_shared/crates/`) |
 
 **Supabase projects:** Boards (`yfhudwakpgzswiylhfbh`), Ops (`ycilriwjnmcelkspmfmg`), Systemic (`atdqdfpdeytfuvvpsasz`)
 

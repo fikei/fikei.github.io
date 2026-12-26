@@ -22,3 +22,16 @@ verify_jwt = false
 # credential) — no user JWT involved.
 [functions.recruit-watch]
 verify_jwt = false
+
+# The crates-* functions take either a Crate sync token ("crsync_…", not a
+# JWT) or the owner's session, and check it themselves
+# (_shared/crates/handlers.js authenticate). The gateway must let the sync
+# token through.
+[functions.crates-ingest-tracks]
+verify_jwt = false
+
+[functions.crates-state]
+verify_jwt = false
+
+[functions.crates-sync]
+verify_jwt = false
