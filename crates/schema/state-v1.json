@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ctrl.rodeo/crates/schema/state-v1.json",
+  "title": "crates-state/v1",
+  "description": "What the owner did with the feed: evaluation, hot cues, soft signals and Set order. Returned by GET /functions/v1/crates-state, and the shape of the app's state export and import.",
+  "type": "object",
+  "required": ["schema", "evaluation", "cues", "signals", "sets"],
+  "properties": {
+    "schema": { "const": "crates-state/v1" },
+    "generated_at": { "type": ["string", "null"] },
+    "since": { "type": ["string", "null"], "description": "Echo of the since filter; null for a full export." },
+    "evaluation": { "type": "array", "items": { "$ref": "#/$defs/evaluation" } },
+    "cues": { "type": "array", "items": { "$ref": "#/$defs/cue" } },
+    "signals": { "type": "array", "items": { "$ref": "#/$defs/signals" } },
+    "sets": { "type": "array", "items": { "$ref": "#/$defs/set" } }
+  },
+  "$defs": {
+    "evaluation": {
+      "type": "object",
+      "required": ["track_id", "state", "at"],
+      "properties": {
+        "track_id": { "type": "string", "minLength": 1 },
+        "state": {
+          "enum": ["keep", "maybe", "heard", "skip", "review", null],
+          "description": "null: the evaluation was undone and the track is unreviewed again."
+        },
+        "at": { "type": "string" }
+      }
+    },
+    "cue": {
+      "type": "object",
+      "required": ["track_id", "sec", "label", "at"],
+      "properties": {
+        "track_id": { "type": "string", "minLength": 1 },
+        "sec": { "type": "number", "minimum": 0 },
+        "label": { "type": "string", "minLength": 1 },
+        "at": { "type": "string" },
+        "source_platform": { "type": ["string", "null"], "description": "The source version the cue was marked on." },
+        "source_id": { "type": ["string", "null"] },
+        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1, "description": "Alignment confidence against the owned file; null until aligned." },
+        "deleted_at": { "type": ["string", "null"] }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "required": ["track_id", "at"],
+      "properties": {
+        "track_id": { "type": "string", "minLength": 1 },
+        "plays": { "type": "integer", "minimum": 0 },
+        "completions": { "type": "integer", "minimum": 0 },
+        "replays": { "type": "integer", "minimum": 0 },
+        "cue_marks": { "type": "integer", "minimum": 0 },
+        "early_skips": { "type": "array", "items": { "type": "object" } },
+        "seek_skips": { "type": "array", "items": { "type": "object" } },
+        "dismissed_at": { "type": ["string", "null"], "description": "When the owner dismissed a removal suggestion." },
+        "at": { "type": "string" }
+      }
+    },
+    "set": {
+      "type": "object",
+      "required": ["view", "track_ids", "at"],
+      "properties": {
+        "view": { "type": "string", "minLength": 1, "description": "\"all\", \"g:<genre>\" or \"c:<crate>\"." },
+        "track_ids": { "type": "array", "items": { "type": "string" } },
+        "at": { "type": "string" }
+      }
+    }
+  }
+}
